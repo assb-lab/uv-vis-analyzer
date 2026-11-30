@@ -436,9 +436,21 @@ end
 
 
 
+static Function uvvis_count_characters(string object_string, string match_char)
+	variable i
+	variable num_of_match_char = 0
+	for(i = 0; i < strlen(object_string); i++)
+		if(cmpstr(object_string[i], match_char) == 0)
+			num_of_match_char++
+		endif
+	endfor
+	return num_of_match_char
+End
+
+
 function validate_filename(string &filename)
   	filename = Parsefilepath(0, filename , ":",  1, 0 )
-  	variable num_of_period =count_word(filename,".")
+	variable num_of_period = uvvis_count_characters(filename,".")
 	
   	filename = replaceString(".", filename, "_", 1, num_of_period-1)
   	filename = replaceString("-", filename, "", 1, inf)
